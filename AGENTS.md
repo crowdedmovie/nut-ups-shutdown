@@ -5,13 +5,15 @@ This AGENTS.md provides common development guidelines for AI coding agents acros
 
 ## 1. Working Principles
 
+- Treat brainstorming, thinking aloud, and tentative suggestions as exploration. Agreement on an approach alone does not authorize implementation. Wait for a clear request to proceed.
+- When a message combines discussion with explicit requests, act only on those requests. Keep exploratory ideas separate from approved work.
+- Once a task is authorized, proceed autonomously within its agreed scope. Make routine implementation decisions without asking for confirmation. Do not ask again for approval already given, including in the initial request.
+- Consult the user before making material changes to requirements, architecture, supported behavior, or distribution beyond the agreed scope.
 - Prefer simple, maintainable, reliable solutions over unnecessary complexity.
 - Respect the existing architecture, technology stack, conventions, and intended platforms.
 - Keep changes focused; avoid unrelated refactoring, premature abstractions, and needless dependencies.
-- Make routine implementation decisions autonomously. Consult the user for material changes to requirements, architecture, supported behavior, or distribution.
 - Do not impose a framework, build system, packaging, or deployment model unless the project's requirements justify it.
 - Apply instructions proportionately to the repository. Not every project needs an application, automated tests, builds, deployment, or published versions.
-- Do not request approval again for an action already explicitly authorized within the current task's scope.
 
 ## 2. Code Quality and Security
 
@@ -54,14 +56,13 @@ This AGENTS.md provides common development guidelines for AI coding agents acros
 - For an independent workstream, propose a dedicated branch from the updated default branch.
 - For work depending on unmerged changes, explain the dependency and propose either continuing the existing branch or using a dependent branch and PR/MR.
 - Prefer the simplest branch arrangement that keeps the work reviewable. Do not introduce dependent PRs/MRs without the user's agreement.
-- Do not automatically create a PR/MR at the end of every task.
+- A completed task can be committed and pushed while the broader workstream is still in progress. A commit or push alone does not mean the work is ready for a PR/MR.
 - When a workstream is ready for integration, prepare or update its PR/MR for the user's review. Do not open a premature PR/MR merely because an agent session is ending.
 
 ### User control
 
 - Never merge a PR/MR or enable auto-merge without explicit user authorization.
 - Never delete branches, force-push, rewrite shared history, or discard unrelated changes without explicit user authorization.
-- Authorization may be given in the initial task request; do not ask again for the same action within the approved scope.
 - Respect existing branch protection and repository rules.
 
 ## 5. Commits and Attribution
@@ -112,7 +113,7 @@ This AGENTS.md provides common development guidelines for AI coding agents acros
 - At significant milestones, consider whether the changes since the latest release justify a new publication.
 - When proposing a release, inspect those changes and explain the suggested version, meaningful features and fixes, readiness, validation needs, and required artifacts. Recommending that the project wait is also acceptable.
 - Creating release tags, publishing releases, distributing release artifacts, or changing a published version requires explicit user authorization.
-- A request to perform a release may authorize the complete workflow from preparation through publication. Do not request the same authorization again unless the scope materially changes.
+- A request to perform a release may authorize the complete workflow from preparation through publication.
 - Once authorized, follow repository-specific release checks and procedures. Keep published version tags stable and traceable to the released commit.
 - Publish concise release notes on the hosting platform. Do not require a separate CHANGELOG.md unless the repository benefits from one.
 
