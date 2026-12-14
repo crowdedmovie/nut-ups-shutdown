@@ -9,6 +9,8 @@ This AGENTS.md provides common development guidelines for AI coding agents acros
 - When a message combines discussion with explicit requests, act only on those requests. Keep exploratory ideas separate from approved work.
 - Once a task is authorized, proceed autonomously within its agreed scope. Make routine implementation decisions without asking for confirmation. Do not ask again for approval already given, including in the initial request.
 - Consult the user before making material changes to requirements, architecture, supported behavior, or distribution beyond the agreed scope.
+- Use English for repository-facing content regardless of the conversation language, unless the user explicitly requests another language. This includes code comments, documentation, commit messages, PR/MR titles and descriptions, reviews, issues, discussion comments, and release notes.
+- Write new READMEs in English by default. When updating an existing README, preserve its current language unless the user explicitly requests a translation.
 - Prefer simple, maintainable, reliable solutions over unnecessary complexity.
 - Respect the existing architecture, technology stack, conventions, and intended platforms.
 - Keep changes focused; avoid unrelated refactoring, premature abstractions, and needless dependencies.
